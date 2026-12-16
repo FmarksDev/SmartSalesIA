@@ -42,9 +42,14 @@ pagina = st.sidebar.radio('Navegação', ['Dashboard', 'Cadastrar venda', 'Geren
 st.sidebar.divider()
 st.sidebar.caption('Versão 1.0')
 
-if not DB.is_file():
-    st.error('Banco smartsales.db não encontrado na pasta do projeto.')
-    st.stop()
+executar("""
+CREATE TABLE IF NOT EXISTS vendas (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    produto TEXT NOT NULL,
+    valor REAL NOT NULL,
+    quantidade INTEGER NOT NULL
+)
+""")
 
 if pagina == 'Cadastrar venda':
     st.header('📦 Cadastrar nova venda')
